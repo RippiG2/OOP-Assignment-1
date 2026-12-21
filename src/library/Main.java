@@ -11,7 +11,18 @@ public class Main {
         Book b3 = new Book("Java", 3000, true);
 
         Reader r1 = new Reader("Arman", 18, 0);
-        Library l1 = new Library("AITU Library", 100, 3);
+        Reader r2 = new Reader();
+
+        r2.setName("Ali");
+        r2.setAge(19);
+        r2.setBooks(3);
+
+        Library l1 = new Library("AITU Library", 100, 2);
+        Library l2 = new Library();
+
+        l2.setName("City Library");
+        l2.setMaxBooks(50);
+        l2.setBooks(10);
 
         System.out.println("Enter book name:");
         b1.setTitle(sc.nextLine());
@@ -36,9 +47,22 @@ public class Main {
 
         r1.takeBook(b1);
 
-        System.out.println("Book taken");
         System.out.println("Available: " + b1.getAvailable());
         System.out.println("Books: " + r1.getBooks());
+
+        r1.takeBook(b1);
+
+        System.out.println("Books: " + r1.getBooks());
+
+        b1.setAvailable(true);
+        r1.setBooks(0);
+
+        System.out.println("Available: " + b1.getAvailable());
+
+        System.out.println(r2.getName());
+        System.out.println("Age: " + r2.getAge());
+        System.out.println("Books: " + r2.getBooks());
+        System.out.println("Can borrow: " + r2.canBorrow());
 
         System.out.println(l1.getName());
         System.out.println("Max books: " + l1.getMaxBooks());
@@ -47,8 +71,11 @@ public class Main {
 
         l1.addBook();
 
-        System.out.println("Book added");
         System.out.println("Books: " + l1.getBooks());
+
+        System.out.println(l2.getName());
+        System.out.println("Max books: " + l2.getMaxBooks());
+        System.out.println("Books: " + l2.getBooks());
 
         Book[] books = {b1, b2, b3};
 
